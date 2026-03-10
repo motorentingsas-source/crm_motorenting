@@ -12,6 +12,7 @@ import useColumnFilters from '@/components/dashboard/tables/hooks/useColumnFilte
 import { useDebounce } from '@/components/dashboard/tables/hooks/useDebounce';
 import { useDragScroll } from '@/hooks/useDragScroll';
 import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
+import ContentViewModal from '@/components/dashboard/preApproved/contentViewModal';
 
 export default function Approved() {
   const { usuario } = useAuth();
@@ -25,6 +26,7 @@ export default function Approved() {
   const [approved, setApproved] = useState([]);
   const [meta, setMeta] = useState(null);
   const [selectedApproved, setSelectedApproved] = useState(null);
+  const [selectedState, setSelectedState] = useState(null);
 
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
@@ -37,6 +39,8 @@ export default function Approved() {
     email: '',
     phone: '',
     city: '',
+    approvalDate: '',
+    creditManagement: '',
   });
 
   const debouncedFilters = useDebounce(filters, 200);
@@ -107,6 +111,7 @@ export default function Approved() {
               filters={filters}
               handleFilterChange={handleFilterChange}
               setSelected={setSelectedApproved}
+              setSelectedState={setSelectedState}
               fetchData={fetchData}
             />
           </div>
@@ -128,6 +133,19 @@ export default function Approved() {
           data={selectedApproved}
           type="approved"
           onClose={() => setSelectedApproved(null)}
+        />
+      )}
+
+      {selectedState && (
+        <ContentViewModal
+          data={selectedState}
+          view="approved"
+          onClose={(shouldReload) => {
+            setSelectedState(null);
+            if (shouldReload) {
+              fetchData();
+            }
+          }}
         />
       )}
     </div>

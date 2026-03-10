@@ -1,7 +1,7 @@
-import { PlusIcon } from '@heroicons/react/24/outline';
+import { PlusIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { FINANCIALS_LIST } from '@/lib/api/listData/financials';
 import {
-  normalizeDateForInput,
+  formatToInputDate,
   formatEnumText,
   formatPesosRealtime,
   pesosToNumber,
@@ -9,6 +9,7 @@ import {
 
 export default function Payments({
   addPayment,
+  removePayment,
   errors,
   payments,
   setPayments,
@@ -39,8 +40,15 @@ export default function Payments({
       {payments.map((p, i) => (
         <div
           key={i}
-          className="border border-gray-200 p-4 rounded mb-4 grid grid-cols-1 md:grid-cols-2 gap-4"
+          className="relative border border-gray-200 p-4 pr-8 rounded mb-4 grid grid-cols-1 md:grid-cols-2 gap-4"
         >
+          <button
+            type="button"
+            onClick={() => removePayment(i)}
+            className="absolute top-3 right-1 text-red-500 hover:text-red-700 cursor-pointer"
+          >
+            <TrashIcon className="w-5 h-5" />
+          </button>
           <select
             value={p.financialEntity}
             onChange={(e) => {
@@ -97,7 +105,7 @@ export default function Payments({
 
           <input
             type="date"
-            value={normalizeDateForInput(p.approvalDate)}
+            value={formatToInputDate(p.approvalDate)}
             onChange={(e) => {
               const copy = [...payments];
               copy[i].approvalDate = e.target.value;
