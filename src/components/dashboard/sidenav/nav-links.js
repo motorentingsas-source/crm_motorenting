@@ -17,6 +17,7 @@ import {
   CalendarDaysIcon,
   ArchiveBoxIcon,
   ShieldCheckIcon,
+  BuildingOffice2Icon,
 } from '@heroicons/react/24/outline';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -137,6 +138,12 @@ export default function NavLinks() {
       name: 'Bodega Clientes',
       href: '/CRM/dashboard/customerWarehouse',
       icon: ArchiveBoxIcon,
+      roles: ['SUPER_ADMIN'],
+    },
+    {
+      name: 'Distribuidores',
+      href: '/CRM/dashboard/distributors',
+      icon: BuildingOffice2Icon,
       roles: ['SUPER_ADMIN'],
     },
   ];
